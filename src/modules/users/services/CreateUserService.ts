@@ -30,7 +30,7 @@ class CreateUserService {
     const checkUserExists = await this.usersRepository.findByEmail(email);
 
     if (checkUserExists) {
-      throw new AppError('Email address already used.');
+      throw new AppError('Este email já se encontra em uso');
     }
 
     const hashedPassword = await this.hashProvider.generateHash(password);

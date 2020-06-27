@@ -30,20 +30,20 @@ class ResetPasswordService {
     const userToken = await this.userTokensRepository.findByToken(token);
 
     if (!userToken) {
-      throw new AppError('User token does not exists');
+      throw new AppError('Token de autenticação inexistente');
     }
 
     const user = await this.usersRepository.findById(userToken.user_id);
 
     if (!user) {
-      throw new AppError('User does not exists');
+      throw new AppError('Usuário não encontrado');
     }
 
     const tokenCraetedAt = userToken.created_at;
     const compareDate = addHours(tokenCraetedAt, 2);
 
     if (isAfter(Date.now(), compareDate)) {
-      throw new AppError('Token expired');
+      throw new AppError('Token de autenticação expirado');
     }
 
     user.password = await this.hashProvider.generateHash(password);

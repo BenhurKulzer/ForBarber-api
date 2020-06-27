@@ -27,7 +27,7 @@ class SendForgotPasswordEmailSercice {
     const user = await this.usersRepository.findByEmail(email);
 
     if (!user) {
-      throw new AppError('User does not exists');
+      throw new AppError('Usuário não encontrado');
     }
 
     const { token } = await this.userTokensRepository.generate(user.id);
@@ -44,7 +44,7 @@ class SendForgotPasswordEmailSercice {
         name: user.name,
         email: user.email,
       },
-      subject: '[GoBarber] Recuperação de senha',
+      subject: '[FastBarber] Recuperação de senha',
       templateData: {
         file: forgotPasswordTempalte,
         variables: {

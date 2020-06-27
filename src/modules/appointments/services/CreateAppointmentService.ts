@@ -9,16 +9,6 @@ import ICacheProvider from '@shared/container/providers/CacheProvider/models/ICa
 
 import INotificationsRepository from '@modules/notifications/repositories/INotificationsRepository';
 
-/**
- * [x] Recebimento das informações
- * [x] Tratativa de erros/excessões
- * [x] Acesso ao repositório
- */
-
-/**
- * Dependency Inversion (SOLID)
- */
-
 interface IRequest {
   provider_id: string;
   user_id: string;
@@ -46,16 +36,18 @@ class CreateAppointmentService {
     const appointmentDate = startOfHour(date);
 
     if (isBefore(appointmentDate, Date.now())) {
-      throw new AppError("You cant't create an appointment on past date");
+      throw new AppError(
+        'Você não pode criar agendamentos em datas anteriores',
+      );
     }
 
     if (user_id === provider_id) {
-      throw new AppError("You can't create an appointment with yourself");
+      throw new AppError('Você não pode criar agendamentos consigo mesmo');
     }
 
     if (getHours(appointmentDate) < 8 || getHours(appointmentDate) > 17) {
       throw new AppError(
-        'You can only create appointments between 8am and 5pm',
+        'Você pode criar agendamentos somente nos horários definidos pelo barbeiro',
       );
     }
 
@@ -67,7 +59,7 @@ class CreateAppointmentService {
     );
 
     if (findAppointmentInSameDate) {
-      throw new AppError('This appointment is already booked');
+      throw new AppError('Este horário não está disponivel para agendamentos');
     }
 
     const appointment = await this.appointmentsRepository.create({

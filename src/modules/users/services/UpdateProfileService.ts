@@ -35,31 +35,31 @@ class UpdateProfileService {
     const user = await this.usersRepository.findById(user_id);
 
     if (!user) {
-      throw new AppError('User not found');
+      throw new AppError('Usuário não encontrado');
     }
 
     const userWithUpdatedEmail = await this.usersRepository.findByEmail(email);
 
     if (userWithUpdatedEmail && userWithUpdatedEmail.id !== user_id) {
-      throw new AppError('E-mail already in use');
+      throw new AppError('Este email já se encontra cadastrado');
     }
 
     Object.assign(user, { name, email });
 
     if (password && !old_password) {
       throw new AppError(
-        'You need to inform the old password to set a new password',
+        'Você precisa informar a senha antiga para prosseguir',
       );
     }
 
     if (password && old_password) {
-      const checkOldPassword = await this.hashProvider.comapreHash(
+      const checkOldPassword = await this.hashProvider.compareHash(
         old_password,
         user.password,
       );
 
       if (!checkOldPassword) {
-        throw new AppError('Old password does not match');
+        throw new AppError('Senha antiga não confere');
       }
 
       user.password = await this.hashProvider.generateHash(password);
