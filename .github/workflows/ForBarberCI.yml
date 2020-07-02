@@ -44,7 +44,8 @@ jobs:
         port: ${{ secrets.SSH_PORT }}
         key: ${{ secrets.SSH_KEY }}
         script: |
-          cd ~/app/ForBarber-api
+          cd app/ForBarber-api
+          yarn
           yarn
           ./node_modules/.bin/typeorm migration:run
           pm2 restart forbarber-api
