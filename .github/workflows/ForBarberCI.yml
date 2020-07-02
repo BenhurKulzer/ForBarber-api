@@ -37,11 +37,14 @@ jobs:
     
     # Executar "yarn", Executar migrations do TypeORM e Restartar o servidor
     - name: Run all production scripts
-      uses: appleboy/scp-action@master
+      uses: appleboy/ssh-action@master
       with:
         host: ${{ secrets.SSH_HOST }}
         username: ${{ secrets.SSH_USER }}
         port: ${{ secrets.SSH_PORT }}
         key: ${{ secrets.SSH_KEY }}
         script: |
-          cd app/ForBarber-api
+          cd ~/app/ForBarber-api
+          yarn
+          ./node_modules/.bin/typeorm migration:run
+          pm2 restart forbarber-api
