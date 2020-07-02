@@ -1,0 +1,50 @@
+name: ForBarberCI
+
+on:
+  push:
+    branches: [ master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v2
+    
+    - name: Setup Node.js environment
+      uses: actions/setup-node@v2.1.0
+      with:
+        node-version: 12.x
+        
+    # Instalar as dependencias do yarn
+    - name: Install Dependencies
+      run: yarn
+    
+    # Executar o build da aplicação
+    - name: Run build
+      run: yarn build
+
+    # Copiar código para dentro da Digital Ocean
+    - name: Copy dist via ssh to Digital Ocean
+      uses: appleboy/scp-action@master
+      with:
+        host: ${{ secrets.SSH_HOST }}
+        username: ${{ secrets.SSH_USER }}
+        port: ${{ secrets.SSH_PORT }}
+        key: ${{ secrets.SSH_KEY }}
+        source: ".,!node_modules"
+        target: "~/app/ForBarber-api"
+    
+    # Executar "yarn", Executar migrations do TypeORM e Restartar o servidor
+    - name: Run all production scripts
+      uses: appleboy/scp-action@master
+      with:
+        host: ${{ secrets.SSH_HOST }}
+        username: ${{ secrets.SSH_USER }}
+        port: ${{ secrets.SSH_PORT }}
+        key: ${{ secrets.SSH_KEY }}
+        script: |
+          cd ~/app/ForBarber-api
+          yarn
+          ./node_modules/.bin/typeorm migration:run
+          pm2 restart forbarber-api
