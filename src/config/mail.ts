@@ -14,8 +14,8 @@ export default {
 
   defaults: {
     from: {
-      email: 'equipe@fastbarber.com.br',
-      name: 'Equipe FastBarber',
+      email: 'benhur@bsksistemas.com.br',
+      name: 'Equipe ForBarber',
     },
   },
 } as IMailConfig;
