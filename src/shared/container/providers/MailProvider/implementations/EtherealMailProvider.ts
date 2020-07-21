@@ -37,8 +37,8 @@ export default class EtherealMailProvider implements IMailProvider {
   }: ISendMailDto): Promise<void> {
     const message = await this.client.sendMail({
       from: {
-        name: from?.name || 'Equipe FastBarber',
-        address: from?.email || 'equipe@fastbarber.com.br',
+        name: from?.name || 'Equipe ForBarber',
+        address: from?.email || 'equipe@forbarber.com.br',
       },
       to: {
         name: to.name,

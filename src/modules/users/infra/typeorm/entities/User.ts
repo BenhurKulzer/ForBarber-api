@@ -27,6 +27,9 @@ class User {
   @Column()
   avatar: string;
 
+  @Column()
+  birthday: string;
+
   @CreateDateColumn()
   created_at: Date;
 

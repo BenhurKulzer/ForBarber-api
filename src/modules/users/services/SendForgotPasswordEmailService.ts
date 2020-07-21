@@ -44,7 +44,7 @@ class SendForgotPasswordEmailSercice {
         name: user.name,
         email: user.email,
       },
-      subject: '[FastBarber] Recuperação de senha',
+      subject: '[ForBarber] Recuperação de senha',
       templateData: {
         file: forgotPasswordTempalte,
         variables: {
